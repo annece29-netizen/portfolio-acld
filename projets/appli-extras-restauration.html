@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appli de gestion des extras | Anne-Cécile Le Dain</title>
+  <meta name="description" content="Mission de bout en bout pour un établissement de restauration et d'événements à Genève : appli web de gestion des extras, notifications Telegram, heures et récap paie, journal technique, mise en production et formation des équipes." />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <nav aria-label="Navigation principale">
+    <a href="../index.html" class="nav-logo">Anne-Cécile <span>Le Dain</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#a-propos">À propos</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="container projet-page">
+
+    <a href="../index.html#projets" class="retour">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      Retour au portfolio
+    </a>
+
+    <div class="projet-hero">
+      <div class="projet-hero-meta">
+        <span class="tag-statut tag-realise">● Réalisé</span>
+        <span class="label">Mission KléIA Solutions · Supabase · n8n · Telegram · Cloudflare Pages · Claude Code</span>
+      </div>
+      <h1>Appli de gestion des extras, restauration à Genève</h1>
+      <p class="intro">
+        Un établissement de restauration et d'événements à Genève fait appel chaque semaine à des extras. Trouver qui est disponible, confirmer, prévenir les autres, puis recopier les heures pour la paie : tout passait par des appels et des messages. J'ai construit l'outil qui remplace tout ça, puis je l'ai installé sur place et j'ai formé les équipes.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Le point de départ</h2>
+      <p>
+        Tout a commencé par un audit IA de l'établissement, en juin 2026 : entretiens avec la direction, tour des tâches qui prennent du temps, propositions classées par priorité. La gestion des extras est ressortie en premier. Une vingtaine de personnes actives, des besoins qui tombent parfois la veille, et des heures à reporter à la main dans le fichier de la paie chaque fin de mois.
+      </p>
+      <p>
+        La direction voulait une chose claire : être autonome après la mission. Pas d'outil qui dépend de mon ordinateur, pas de serveur que personne ne sait entretenir. Ce critère a guidé tous les choix techniques.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Ce que j'ai construit</h2>
+      <p>
+        Une application web, sur téléphone comme sur ordinateur, avec trois types d'utilisateurs :
+      </p>
+      <ul>
+        <li><strong>Les managers</strong> publient un besoin (date, poste, horaires, nombre de personnes) et voient qui s'est déclaré disponible ce jour-là.</li>
+        <li><strong>Les extras</strong> reçoivent la demande sur Telegram et répondent avec un bouton. Les confirmés sont prévenus, les autres apprennent que le poste est pourvu. En cas de désistement, un bouton relance les autres en une fois.</li>
+        <li><strong>La gestionnaire de paie</strong> reçoit le récapitulatif des heures du mois en un clic, en Excel ou prêt à imprimer, et valide les pièces administratives des extras directement depuis un mail.</li>
+      </ul>
+      <p>
+        Chaque extra indique ses disponibilités de la semaine suivante, avec un rappel automatique. Les heures se saisissent après chaque service. Une page "Aide" dans l'appli contient 13 courtes vidéos d'explication, filtrées selon le rôle de la personne connectée.
+      </p>
+      <p>
+        La même semaine d'installation, trois autres outils ont rejoint le premier : un <strong>journal technique</strong> sur Telegram pour le responsable de la maintenance (il dicte ses interventions au micro de son téléphone, guidé par des boutons, et tout arrive dans un tableau avec un onglet "En cours" et un onglet "Terminé"), le <a href="automatisation-factures.html">suivi automatique des factures fournisseurs</a>, et un modèle mensuel d'heures pour la fiduciaire qui se remplit presque seul avec de simples formules Excel.
+      </p>
+      <figure class="visuel-projet visuel-projet--video">
+        <video controls playsinline preload="none" poster="../images/projets/appli-extras-presentation-apercu.jpg" aria-label="Présentation de l'appli de gestion des extras en une minute, avec voix off">
+          <source src="../images/projets/appli-extras-presentation.mp4" type="video/mp4" />
+        </video>
+        <figcaption>L'appli en une minute, sur des données de démonstration (noms fictifs)</figcaption>
+      </figure>
+    </div>
+
+    <div class="etude-section">
+      <h2>La sécurité et les données personnelles</h2>
+      <p>
+        Une appli qui contient des numéros de téléphone, des pièces d'identité et des heures de travail ne se met pas en ligne sur un "ça a l'air de marcher". Avant la mise en production, j'ai mené un contrôle de sécurité complet, en dix points, avec des tests réels : qui peut lire quoi, qui peut modifier quoi, ce qui se passe si quelqu'un essaie de tricher. Chaque faille trouvée a été corrigée et retestée avant l'ouverture. Le rapport a été remis à la direction.
+      </p>
+      <ul>
+        <li>Double authentification obligatoire pour les administrateurs.</li>
+        <li>Les pièces administratives ne sont jamais stockées dans l'appli, et leur copie dans la boîte d'envoi est effacée automatiquement au bout de dix jours.</li>
+        <li>Une sauvegarde de la base par jour, gardée 7 jours. J'ai testé la restauration d'une sauvegarde avant d'ouvrir l'appli : elle fonctionne.</li>
+        <li>Un mail d'alerte part automatiquement à la direction si une automatisation tombe en panne.</li>
+        <li>Aucune donnée personnelle réelle n'a été soumise à une IA pendant le développement : démonstrations et vidéos faites avec des noms fictifs, fichiers réels anonymisés en local avant tout travail.</li>
+      </ul>
+    </div>
+
+    <div class="etude-section">
+      <h2>En chiffres</h2>
+      <div class="chiffres-cles">
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">4 outils</span>
+          <span class="chiffre-label">installés et livrés en une semaine sur place, du 16 au 20 novembre 2026</span>
+        </div>
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">24 extras</span>
+          <span class="chiffre-label">importés dans l'appli le jour de la livraison, managers formés le jour même</span>
+        </div>
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">6 workflows</span>
+          <span class="chiffre-label">n8n en production pour l'appli, plus ceux du journal technique et des factures</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="etude-section">
+      <h2>Ce que ça m'a appris</h2>
+      <p>
+        La partie la plus longue n'a pas été le code, mais tout ce qui permet au client de s'en passer de moi : des comptes ouverts à son nom et payés avec sa carte, une fiche qui explique chaque abonnement (à quoi il sert, combien il coûte, ce qui se passe s'il s'arrête), des procédures écrites, des vidéos, et une garantie de trois mois pendant laquelle je corrige ce qui ne fonctionne pas comme prévu.
+      </p>
+      <p>
+        Le terrain apporte toujours des cas que personne n'avait imaginés. Deux jours après la livraison, il fallait pouvoir saisir les heures d'un extra venu sans qu'aucun besoin n'ait été publié. Sans précaution, l'appli aurait envoyé une demande Telegram pour un service déjà passé. Corrigé, testé sur téléphone et publié dans la journée.
+      </p>
+      <p>
+        Et j'ai appris à choisir l'outil le plus simple qui tient la route. Le journal technique n'utilise aucune IA ni aucun abonnement en plus : la dictée du clavier du téléphone et quelques boutons suffisaient.
+      </p>
+      <span class="caveat" style="display: block; margin-top: 1.5rem;">Le genre de mission que je préfère : du terrain, des vraies personnes, un outil qui sert dès le lendemain.</span>
+    </div>
+
+    <div class="stack-section">
+      <h2>Stack technique</h2>
+      <div class="stack">
+        <span class="pill">HTML / CSS / JavaScript</span>
+        <span class="pill">Supabase (base de données, authentification)</span>
+        <span class="pill">n8n Cloud (automatisations)</span>
+        <span class="pill">Telegram (bots)</span>
+        <span class="pill">Cloudflare Pages (hébergement)</span>
+        <span class="pill">Gmail, Google Sheets, Google Drive</span>
+        <span class="pill">HyperFrames (vidéos d'aide)</span>
+        <span class="pill">Claude Code (construction)</span>
+      </div>
+    </div>
+
+    <div class="retour-bas">
+      <a href="https://kleia-solutions.fr/contact.html" target="_blank" rel="noopener" class="btn btn-primary">Parler d'un projet similaire →</a>
+      <a href="../index.html#projets" class="btn btn-outline" style="margin-left: 1rem;">Retour au portfolio</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Anne-Cécile Le Dain · Fait avec curiosité et beaucoup d'itérations.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

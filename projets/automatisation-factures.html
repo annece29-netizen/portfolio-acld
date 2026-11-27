@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi automatique des factures | Anne-Cécile Le Dain</title>
+  <meta name="description" content="Automatisation n8n et API Claude pour un établissement de restauration à Genève : lecture des factures fournisseurs, classement selon le plan comptable de la fiduciaire, alertes de retard, export pour la comptabilité." />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <nav aria-label="Navigation principale">
+    <a href="../index.html" class="nav-logo">Anne-Cécile <span>Le Dain</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#a-propos">À propos</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="container projet-page">
+
+    <a href="../index.html#projets" class="retour">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      Retour au portfolio
+    </a>
+
+    <div class="projet-hero">
+      <div class="projet-hero-meta">
+        <span class="tag-statut tag-realise">● Réalisé</span>
+        <span class="label">Mission KléIA Solutions · n8n · API Claude · Gmail · Google Sheets · Google Drive</span>
+      </div>
+      <h1>Suivi automatique des factures fournisseurs</h1>
+      <p class="intro">
+        Dans le même établissement genevois que <a href="appli-extras-restauration.html">l'appli des extras</a>, les factures fournisseurs arrivaient par mail et sur papier, et se classaient à la main avant de partir chez la fiduciaire. Aujourd'hui, il suffit de transférer le mail : la facture est lue, classée et rangée en quelques minutes.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Comment ça marche</h2>
+      <ul>
+        <li>La directrice transfère chaque mail de facture vers une boîte dédiée. Une facture papier se photographie et s'envoie de la même façon.</li>
+        <li>Quelques minutes plus tard, Claude lit la facture : fournisseur, montants, devise (francs suisses ou euros), échéance, et le compte du plan comptable de la fiduciaire qui correspond.</li>
+        <li>Une ligne s'ajoute au tableau de suivi, et le PDF est renommé puis rangé dans un dossier partagé avec la fiduciaire.</li>
+        <li>Les rappels et sommations se rangent sur la ligne de la facture d'origine, au lieu de créer un doublon.</li>
+        <li>Ligne rouge : en retard ou sommation. Ligne verte : payée. Case orange : un point à vérifier à la main, avec la raison écrite à côté.</li>
+        <li>Des vues toutes prêtes : à payer (triée par échéance), payées, et export pour la fiduciaire.</li>
+      </ul>
+      <figure class="visuel-projet">
+        <img src="../images/projets/tableau-factures-exemple-fictif.png" alt="Tableau de suivi des factures fournisseurs : lignes rouges en retard, ligne verte payée, case orange à vérifier" loading="lazy" />
+        <figcaption>Le tableau de suivi, reconstitué avec des factures de test fictives (fournisseurs et montants inventés)</figcaption>
+      </figure>
+    </div>
+
+    <div class="etude-section">
+      <h2>Les choix qui comptent</h2>
+      <p>
+        <strong>Protéger les données.</strong> L'automatisation ne lit pas la boîte principale de l'établissement, où arrivent aussi les mails de clients et de salariés. Elle ne voit qu'une boîte dédiée, et dans cette boîte seulement les mails transférés depuis l'adresse principale avec une pièce jointe. C'est une exigence du RGPD et de la loi suisse sur la protection des données, mais c'est surtout une question de bon sens : un outil n'a accès qu'à ce dont il a besoin.
+      </p>
+      <p>
+        <strong>Laisser l'humain trancher dans le doute.</strong> Claude ne devine pas. Si une lecture est incertaine ou si un montant réclamé ne correspond pas à la facture, la case "À vérifier" s'allume. L'échéance est toujours recopiée depuis la facture, jamais calculée.
+      </p>
+      <p>
+        <strong>Parler le langage de la fiduciaire.</strong> Le classement suit son plan comptable, compte par compte. À la demande de la direction, le tableau a été repensé pour que l'export parte directement chez elle, trié comme elle en a besoin.
+      </p>
+      <p>
+        <strong>Un coût maîtrisé.</strong> La lecture d'une facture coûte environ 4 centimes de dollar, sur un compte API au nom de l'établissement, avec un plafond mensuel pour éviter toute mauvaise surprise.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Ce que ça m'a appris</h2>
+      <p>
+        Tout a été construit et testé sur de fausses factures avant d'approcher les vraies : factures en francs suisses et en euros, photo de facture papier, rappel, sommation, écart de montant réclamé. Aucune facture réelle n'a été soumise à une IA pendant le développement.
+      </p>
+      <p>
+        Puis le réel a ajouté ses propres cas. Un fournisseur envoie presque chaque jour sa facture et son bulletin de paiement QR dans deux PDF séparés. Le second était noté "facture reçue à nouveau". Désormais, il est reconnu comme bulletin de paiement et rattaché à sa facture, avec un lien dans le tableau. C'est le genre d'ajustement qu'on ne voit qu'après la mise en service, et la raison pour laquelle chaque mission comprend une garantie de trois mois.
+      </p>
+    </div>
+
+    <div class="stack-section">
+      <h2>Stack technique</h2>
+      <div class="stack">
+        <span class="pill">n8n Cloud (automatisation)</span>
+        <span class="pill">API Claude (lecture des factures)</span>
+        <span class="pill">Gmail (réception)</span>
+        <span class="pill">Google Sheets (tableau de suivi)</span>
+        <span class="pill">Google Drive (archivage des PDF)</span>
+        <span class="pill">Python (génération du tableau)</span>
+      </div>
+    </div>
+
+    <div class="retour-bas">
+      <a href="https://kleia-solutions.fr/contact.html" target="_blank" rel="noopener" class="btn btn-primary">Parler d'un projet similaire →</a>
+      <a href="../index.html#projets" class="btn btn-outline" style="margin-left: 1rem;">Retour au portfolio</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Anne-Cécile Le Dain · Fait avec curiosité et beaucoup d'itérations.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
