@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La boîte à IA, un jeu pour prendre les bons réflexes | Anne-Cécile Le Dain</title>
+  <meta name="description" content="La boîte à IA : un jeu en ligne gratuit, sans inscription, qui fait visiter une entreprise service par service pour apprendre à utiliser l'IA au travail. Conçu et construit avec Claude Code." />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <nav aria-label="Navigation principale">
+    <a href="../index.html" class="nav-logo">Anne-Cécile <span>Le Dain</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#a-propos">À propos</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="container projet-page">
+
+    <a href="../index.html#projets" class="retour">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      Retour au portfolio
+    </a>
+
+    <div class="projet-hero">
+      <div class="projet-hero-meta">
+        <span class="tag-statut tag-realise">● Réalisé</span>
+        <span class="label">Claude Code · HTML / CSS / JS · Jeu sérieux · Formation IA</span>
+      </div>
+      <h1>La boîte à IA</h1>
+      <p class="intro">
+        Un jeu en ligne pour apprendre à se servir de l'IA au travail, en visitant une entreprise pièce par pièce. Gratuit, sans inscription, jouable sur téléphone comme sur ordinateur. À la fin, chaque joueur repart avec un carnet de prompts prêts à l'emploi.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Le point de départ</h2>
+      <p>
+        Les gens retiennent mieux en jouant qu'en écoutant ou lisant des explications. Les formations sous forme de jeu sont mieux appréciées, mieux retenues et davantage appliquées ensuite au travail. Je voulais un support qui donne envie de pratiquer, qu'un dirigeant ou un salarié puisse ouvrir seul en dix minutes, et que je puisse aussi utiliser en séance.
+      </p>
+      <p>
+        L'idée : une entreprise vue en coupe, où chaque pièce est un service (accueil, communication, direction, ressources humaines, comptabilité, commercial, terrain, laboratoire d'essais). Dans chaque pièce, on découvre un usage concret de l'IA, un prompt à réutiliser et le piège à éviter.
+      </p>
+      <figure class="visuel-projet">
+        <img src="../images/projets/jeu-boite-a-ia.jpg" alt="La boîte à IA : une entreprise vue en coupe, chaque pièce est un service" loading="lazy" />
+        <figcaption>L'image de partage du jeu : l'entreprise vue en coupe</figcaption>
+      </figure>
+    </div>
+
+    <div class="etude-section">
+      <h2>Comment on joue</h2>
+      <ul>
+        <li><strong>On choisit son décor</strong> parmi 5 profils : artisan du bâtiment, restaurant, commerce, bureau ou salarié·e. Les pièces, les personnages et les exemples changent selon le métier.</li>
+        <li><strong>Chaque pièce a son enjeu</strong> (une réunion de direction à 14 h, tout publier à 11 h...) et 3 missions courtes : vrai ou idée reçue, parier sur le mot que l'IA va choisir, reconstruire un prompt morceau par morceau, repérer la réponse trop complaisante.</li>
+        <li><strong>Des étoiles et des clés</strong> : chaque pièce réussie rapporte une clé. Avec les 8 clés, on ouvre la dernière pièce, le coffre-fort, consacrée aux limites de l'IA (quelles données ne jamais donner, qui décide, les biais).</li>
+        <li><strong>Un diplôme à la fin</strong>, sur 5 niveaux (de "IA du boulot !" à "IA plus de limites !"), à partager en image, et le carnet complet de prompts à enregistrer en PDF.</li>
+      </ul>
+    </div>
+
+    <div class="etude-section">
+      <h2>Ce que j'ai construit</h2>
+      <p>
+        Tout est fait en HTML, CSS et JavaScript, sans framework, avec Claude Code. Le contenu (textes des pièces, prompts, explications) vit dans un seul fichier de données, séparé du moteur du jeu : corriger une phrase ne demande pas de toucher au code. Un moteur commun fait tourner les missions des 9 pièces, avec 4 sortes d'exercices réutilisables.
+      </p>
+      <p>
+        Le jeu a aussi un mode formation, visible seulement sur mon appareil, avec des parcours prêts selon le temps disponible : 30 minutes, 1 heure ou une demi-journée.
+      </p>
+      <p>
+        Les faits cités dans le jeu ont été vérifiés dans les sources officielles avant la mise en ligne, notamment sur l'AI Act et sur la durée de conservation des données chez les fournisseurs d'IA.
+      </p>
+    </div>
+
+    <div class="etude-section">
+      <h2>Ce que ça m'a appris</h2>
+      <p>
+        La première version ressemblait trop à un cours : on lisait la leçon avant de jouer, et les exercices s'ouvraient dans un panneau qui cachait le décor. Je l'ai refaite pour qu'on agisse tout de suite, une touche pour une réponse, avec l'explication juste après.
+      </p>
+      <p>
+        Les tests réels ont fait le reste. Sur iPhone, les vidéos du décor ne démarraient pas : Safari attend qu'on lui demande de lire une vidéo avant de la charger, alors que le jeu attendait qu'elle soit chargée pour la lancer. Et quand mes sœurs ont joué sur leur téléphone, les dialogues défilaient trop vite pour être lus : chaque bulle reste maintenant affichée selon la longueur du texte.
+      </p>
+    </div>
+
+    <div class="stack-section">
+      <h2>Stack technique</h2>
+      <div class="stack">
+        <span class="pill">HTML / CSS / JavaScript</span>
+        <span class="pill">Claude Code (construction)</span>
+        <span class="pill">GitHub Pages (hébergement)</span>
+        <span class="pill">Cloudflare Web Analytics</span>
+      </div>
+    </div>
+
+    <div class="retour-bas">
+      <a href="https://kleia-solutions.fr/jeu/" target="_blank" rel="noopener" class="btn btn-primary">Jouer →</a>
+      <a href="../index.html#projets" class="btn btn-outline" style="margin-left: 1rem;">Retour au portfolio</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Anne-Cécile Le Dain · Fait avec curiosité et beaucoup d'itérations.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
